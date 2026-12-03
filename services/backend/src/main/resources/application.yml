@@ -1,0 +1,57 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: ${ARENA_FORWARD_HEADERS:none}
+  error:
+    include-message: never
+spring:
+  application:
+    name: codearena
+  datasource:
+    url: ${ARENA_DATABASE_URL:jdbc:postgresql://localhost:5432/codearena}
+    username: ${ARENA_DB_USER:arena}
+    password: ${ARENA_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 12
+  data:
+    redis:
+      url: ${ARENA_REDIS_URL:redis://localhost:6379}
+      timeout: 1s
+  rabbitmq:
+    addresses: ${ARENA_RABBIT_URL:amqp://guest:guest@localhost:5672}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 1
+        concurrency: 2
+        default-requeue-rejected: false
+  jackson:
+    default-property-inclusion: non_null
+  mail:
+    host: ${ARENA_MAIL_HOST:localhost}
+    port: ${ARENA_MAIL_PORT:1025}
+    username: ${ARENA_MAIL_USER:}
+    password: ${ARENA_MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${ARENA_MAIL_AUTH:false}
+      mail.smtp.starttls.required: ${ARENA_MAIL_TLS:false}
+      mail.smtp.connectiontimeout: 3000
+      mail.smtp.timeout: 3000
+      mail.smtp.writetimeout: 3000
+management:
+  health.mail.enabled: false
+  endpoints.web.exposure.include: health,prometheus
+  endpoint.health.show-details: never
+arena:
+  origin: ${ARENA_ORIGIN:http://localhost:3000}
+  secure-cookies: ${ARENA_SECURE_COOKIES:false}
+  verification-required: ${ARENA_REQUIRE_VERIFICATION:false}
+  jwt-secret: ${ARENA_JWT_SECRET:}
+  mail-from: ${ARENA_MAIL_FROM:arena@codearena.local}
+  judge-enabled: ${ARENA_JUDGE_ENABLED:false}
+  judge-url: ${ARENA_JUDGE_URL:}
+  judge-key: ${ARENA_JUDGE_KEY:}
+  ai-url: ${ARENA_AI_URL:}
+  ai-key: ${ARENA_AI_INTERNAL_KEY:}

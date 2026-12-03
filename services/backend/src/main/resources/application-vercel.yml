@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${PGHOST_UNPOOLED:${PGHOST}}:5432/${PGDATABASE}?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory
+    username: ${PGUSER}
+    password: ${PGPASSWORD}
+    hikari:
+      minimum-idle: 0
+      maximum-pool-size: 4
+  flyway:
+    connect-retries: 3
+management:
+  health:
+    redis.enabled: false
+    rabbit.enabled: false
+  endpoints.web.exposure.include: health
+springdoc:
+  api-docs.enabled: false
+  swagger-ui.enabled: false
+arena:
+  live-enabled: false
+  inline-judge: true

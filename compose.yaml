@@ -1,0 +1,138 @@
+name: codearena
+x-backend: &backend
+  build: ./services/backend
+  restart: unless-stopped
+  environment: &backend-env
+    ARENA_DATABASE_URL: jdbc:postgresql://db:5432/codearena
+    ARENA_DB_USER: arena
+    ARENA_DB_PASSWORD: ${ARENA_DB_PASSWORD:?Set ARENA_DB_PASSWORD}
+    ARENA_REDIS_URL: redis://redis:6379
+    ARENA_RABBIT_URL: amqp://arena:${ARENA_RABBIT_PASSWORD:?Set ARENA_RABBIT_PASSWORD}@rabbit:5672/
+    ARENA_JWT_SECRET: ${ARENA_JWT_SECRET:?Set ARENA_JWT_SECRET}
+    ARENA_ORIGIN: ${ARENA_ORIGIN:-http://localhost:3000}
+    ARENA_FORWARD_HEADERS: native
+    ARENA_SECURE_COOKIES: ${ARENA_SECURE_COOKIES:-false}
+    ARENA_REQUIRE_VERIFICATION: ${ARENA_REQUIRE_VERIFICATION:-false}
+    ARENA_MAIL_HOST: ${ARENA_MAIL_HOST:-mail}
+    ARENA_MAIL_PORT: ${ARENA_MAIL_PORT:-1025}
+    ARENA_MAIL_FROM: ${ARENA_MAIL_FROM:-arena@codearena.local}
+    ARENA_JUDGE_ENABLED: ${ARENA_JUDGE_ENABLED:-false}
+    ARENA_AI_URL: ${ARENA_AI_URL:-}
+    ARENA_AI_INTERNAL_KEY: ${ARENA_AI_INTERNAL_KEY:-}
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    rabbit: {condition: service_healthy}
+  networks: [private]
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: codearena
+      POSTGRES_USER: arena
+      POSTGRES_PASSWORD: ${ARENA_DB_PASSWORD}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arena -d codearena"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [private]
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [private]
+  rabbit:
+    image: rabbitmq:4.2-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: arena
+      RABBITMQ_DEFAULT_PASS: ${ARENA_RABBIT_PASSWORD}
+    volumes: [rabbit:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 7s
+      timeout: 5s
+      retries: 20
+    networks: [private]
+  backend:
+    <<: *backend
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health >/dev/null"]
+      interval: 8s
+      timeout: 4s
+      retries: 25
+  worker:
+    <<: *backend
+    profiles: [judge]
+    environment:
+      <<: *backend-env
+      SPRING_PROFILES_ACTIVE: worker
+      SERVER_PORT: 8081
+      ARENA_JUDGE_ENABLED: "true"
+      ARENA_JUDGE_URL: ${ARENA_JUDGE_URL:-}
+      ARENA_JUDGE_KEY: ${ARENA_JUDGE_KEY:-}
+      ARENA_JUDGE_PYTHON_ID: ${ARENA_JUDGE_PYTHON_ID:-71}
+      ARENA_JUDGE_CPP_ID: ${ARENA_JUDGE_CPP_ID:-54}
+      ARENA_JUDGE_C_ID: ${ARENA_JUDGE_C_ID:-50}
+      ARENA_JUDGE_JAVA_ID: ${ARENA_JUDGE_JAVA_ID:-62}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8081/actuator/health >/dev/null"]
+      interval: 8s
+      timeout: 4s
+      retries: 25
+  web:
+    build:
+      context: ./apps/web
+      args:
+        ARENA_API_ORIGIN: http://backend:8080
+    restart: unless-stopped
+    networks: [private]
+  edge:
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:3000:80"]
+    volumes: ["./infrastructure/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on:
+      web: {condition: service_started}
+      backend: {condition: service_healthy}
+    networks: [private]
+  mail:
+    image: axllent/mailpit:v1.27
+    profiles: [mail]
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [private]
+  ai:
+    build: ./services/ai-service
+    profiles: [ai]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      ARENA_AI_INTERNAL_KEY: ${ARENA_AI_INTERNAL_KEY:-}
+    networks: [private]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    volumes: ["./infrastructure/monitoring/prometheus.yaml:/etc/prometheus/prometheus.yml:ro"]
+    networks: [private]
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: [monitoring]
+    ports: ["127.0.0.1:3001:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${ARENA_GRAFANA_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - "./infrastructure/monitoring/grafana:/etc/grafana/provisioning:ro"
+      - "./infrastructure/monitoring/dashboards:/var/lib/grafana/dashboards:ro"
+    networks: [private]
+networks:
+  private:
+volumes:
+  db:
+  rabbit:

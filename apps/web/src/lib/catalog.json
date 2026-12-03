@@ -1,0 +1,2587 @@
+[
+  {
+    "id": 1,
+    "slug": "signal-pair",
+    "title": "Signal Pair",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays",
+      "Hashing"
+    ],
+    "summary": "A telemetry packet contains signed readings.",
+    "statement": "A telemetry packet contains signed readings. Count unordered pairs of readings at distinct indices whose sum equals the target. Repeated readings at different indices count separately.",
+    "inputFormat": "N T followed by N signed integers.",
+    "outputFormat": "One integer: the number of matching pairs.",
+    "constraints": "2 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "What value must appear before the current reading to complete a pair?",
+      "Scan once. For each x, add the frequency of T − x seen so far, then record x. This counts each pair once in O(N) expected time."
+    ],
+    "editorial": "Scan once. For each x, add the frequency of T − x seen so far, then record x. This counts each pair once in O(N) expected time.",
+    "examples": [
+      {
+        "input": "5 6 1 5 3 3 7",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "longest-frequency-window",
+    "title": "Longest Frequency Window",
+    "difficulty": "Medium",
+    "tags": [
+      "Sliding Window",
+      "Hashing"
+    ],
+    "summary": "A scanner records frequencies in order.",
+    "statement": "A scanner records frequencies in order. Find the longest contiguous span in which no frequency appears more than K times.",
+    "inputFormat": "N K followed by N signed integers.",
+    "outputFormat": "The maximum span length.",
+    "constraints": "1 ≤ K ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Only the newest frequency can cause a previously valid window to become invalid.",
+      "Expand right and increment its count. While that count exceeds K, move the left boundary, decrementing each departing count. Track the largest width."
+    ],
+    "editorial": "Expand right and increment its count. While that count exceeds K, move the left boundary, decrementing each departing count. Track the largest width.",
+    "examples": [
+      {
+        "input": "7 2 1 2 1 3 1 2 2",
+        "output": "5"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "checkpoint-relay",
+    "title": "Checkpoint Relay",
+    "difficulty": "Medium",
+    "tags": [
+      "Graphs",
+      "BFS"
+    ],
+    "summary": "A closed relay course is described by one-way lanes.",
+    "statement": "A closed relay course is described by one-way lanes. Find the fewest lanes needed to reach checkpoint N from checkpoint 1. Return −1 if no route exists.",
+    "inputFormat": "N M followed by M directed pairs u v.",
+    "outputFormat": "Minimum lane count.",
+    "constraints": "2 ≤ N ≤ 200000; 0 ≤ M ≤ 300000; 1 ≤ u,v ≤ N.",
+    "hints": [
+      "Every lane has unit cost.",
+      "A breadth-first traversal assigns the first distance to each reachable checkpoint. Build directed adjacency lists to visit each lane once."
+    ],
+    "editorial": "A breadth-first traversal assigns the first distance to each reachable checkpoint. Build directed adjacency lists to visit each lane once.",
+    "examples": [
+      {
+        "input": "5 4 1 2 1 3 2 4 4 5",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "balanced-load",
+    "title": "Balanced Load",
+    "difficulty": "Easy",
+    "tags": [
+      "Prefix Sums",
+      "Arrays"
+    ],
+    "summary": "A technician can partition a row of crates at any gap.",
+    "statement": "A technician can partition a row of crates at any gap. Count the gaps with the same total weight on both sides. Weights can be signed.",
+    "inputFormat": "N followed by N signed weights.",
+    "outputFormat": "One integer, the number of valid gaps.",
+    "constraints": "2 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "The right sum can be computed using the total and the left sum.",
+      "Accumulate prefixes over valid gaps and count where twice the prefix equals the total."
+    ],
+    "editorial": "Accumulate prefixes over valid gaps and count where twice the prefix equals the total.",
+    "examples": [
+      {
+        "input": "5 1 2 -1 2 0",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "archive-signature",
+    "title": "Archive Signature",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings",
+      "Sorting"
+    ],
+    "summary": "Two archives serialize symbols as strings.",
+    "statement": "Two archives serialize symbols as strings. Count how many single-character deletions across both archives are necessary to make their symbol multisets equal. Reordering symbols costs nothing.",
+    "inputFormat": "Two non-empty strings of lowercase English letters.",
+    "outputFormat": "Minimum total deletions.",
+    "constraints": "Each string contains at most 200000 characters.",
+    "hints": [
+      "Compare the count of each letter separately.",
+      "For each letter, remove the excess on the side with the larger count. Sum the absolute differences."
+    ],
+    "editorial": "For each letter, remove the excess on the side with the larger count. Sum the absolute differences.",
+    "examples": [
+      {
+        "input": "aab baaac",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "ink-compressor",
+    "title": "Ink Compressor",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings",
+      "Recursion"
+    ],
+    "summary": "A printer scans one lowercase string.",
+    "statement": "A printer scans one lowercase string. Encode each maximal run using the character followed by its decimal length, including runs of length one.",
+    "inputFormat": "One non-empty lowercase string.",
+    "outputFormat": "The concatenated run encodings.",
+    "constraints": "Length ≤ 200000.",
+    "hints": [
+      "Detect where a run ends by comparing adjacent characters.",
+      "Group adjacent equal symbols in one pass and append each run length to a list of fragments."
+    ],
+    "editorial": "Group adjacent equal symbols in one pass and append each run length to a list of fragments.",
+    "examples": [
+      {
+        "input": "aaabbca",
+        "output": "a3b2c1a1"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "mirror-stamps",
+    "title": "Mirror Stamps",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings",
+      "Two Pointers"
+    ],
+    "summary": "A stamp string may have some damaged positions marked with a question mark.",
+    "statement": "A stamp string may have some damaged positions marked with a question mark. Replace every question mark with any lowercase letter. Determine if the result can read the same forward and backward.",
+    "inputFormat": "One non-empty string containing lowercase letters and question marks.",
+    "outputFormat": "YES or NO.",
+    "constraints": "Length ≤ 200000.",
+    "hints": [
+      "Check mirrored positions. A fixed letter can constrain an unknown opposite it.",
+      "Reject only if a mirrored pair contains two distinct fixed letters."
+    ],
+    "editorial": "Reject only if a mirrored pair contains two distinct fixed letters.",
+    "examples": [
+      {
+        "input": "ab?ba",
+        "output": "YES"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "control-tower",
+    "title": "Control Tower",
+    "difficulty": "Easy",
+    "tags": [
+      "Stacks"
+    ],
+    "summary": "A tower receives a sequence of opening and closing markers of three types.",
+    "statement": "A tower receives a sequence of opening and closing markers of three types. Validate the sequence after ignoring the letter x.",
+    "inputFormat": "One non-empty string over ()[]{}x.",
+    "outputFormat": "VALID or INVALID.",
+    "constraints": "Length ≤ 200000.",
+    "hints": [
+      "The most recent unfinished marker must be closed first.",
+      "Push opening markers. Pop and check the expected type on each closing marker, and verify an empty stack at the end."
+    ],
+    "editorial": "Push opening markers. Pop and check the expected type on each closing marker, and verify an empty stack at the end.",
+    "examples": [
+      {
+        "input": "{x[()]}",
+        "output": "VALID"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "supply-deque",
+    "title": "Supply Deque",
+    "difficulty": "Easy",
+    "tags": [
+      "Queues"
+    ],
+    "summary": "A depot records cart operations LF and RT to insert a serial at the front or back.",
+    "statement": "A depot records cart operations LF and RT to insert a serial at the front or back. POP removes from the front. The records never remove from an empty depot. Report all removed serials.",
+    "inputFormat": "Q followed by Q operations. LF and RT take one serial; POP takes none. At least one POP occurs.",
+    "outputFormat": "Space-separated removed serials in order.",
+    "constraints": "1 ≤ Q ≤ 200000. Serials fit a signed 32-bit integer.",
+    "hints": [
+      "Use a representation supporting operations at both ends.",
+      "A deque has constant-time endpoint operations. Append to the chosen endpoint and pop left on removal."
+    ],
+    "editorial": "A deque has constant-time endpoint operations. Append to the chosen endpoint and pop left on removal.",
+    "examples": [
+      {
+        "input": "5 LF 2 RT 3 LF 1 POP POP",
+        "output": "1 2"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "threshold-dock",
+    "title": "Threshold Dock",
+    "difficulty": "Easy",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ],
+    "summary": "Docks list their capacities in nondecreasing order.",
+    "statement": "Docks list their capacities in nondecreasing order. Find the first dock that can hold at least the requested load, or report −1.",
+    "inputFormat": "N K followed by N sorted capacities.",
+    "outputFormat": "The 1-based index or −1.",
+    "constraints": "1 ≤ N ≤ 200000; capacities and K are nonnegative and at most 10^9.",
+    "hints": [
+      "Values below K form a prefix.",
+      "Binary-search for the first index whose value is at least K. Check whether the insertion point is in range."
+    ],
+    "editorial": "Binary-search for the first index whose value is at least K. Check whether the insertion point is in range.",
+    "examples": [
+      {
+        "input": "5 5 1 5 5 8 9",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "beacon-toggle",
+    "title": "Beacon Toggle",
+    "difficulty": "Easy",
+    "tags": [
+      "Bit Manipulation"
+    ],
+    "summary": "A beacon starts with a 32-bit unsigned mask.",
+    "statement": "A beacon starts with a 32-bit unsigned mask. Every command toggles one bit, with position 0 the least significant. Print the final decimal mask.",
+    "inputFormat": "X Q followed by Q bit positions.",
+    "outputFormat": "Final unsigned mask.",
+    "constraints": "0 ≤ X < 2^32; 0 ≤ Q ≤ 200000; positions from 0 through 31.",
+    "hints": [
+      "Which bitwise operation toggles exactly the bits set in another mask?",
+      "Use XOR with a single-bit mask for every command."
+    ],
+    "editorial": "Use XOR with a single-bit mask for every command.",
+    "examples": [
+      {
+        "input": "4 3 0 2 0",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "orbital-alignment",
+    "title": "Orbital Alignment",
+    "difficulty": "Easy",
+    "tags": [
+      "Mathematics"
+    ],
+    "summary": "Two observatories send synchronized signals at time zero and then every A and B minutes respectively.",
+    "statement": "Two observatories send synchronized signals at time zero and then every A and B minutes respectively. Find their first strictly positive coincidence time.",
+    "inputFormat": "Positive integers A B.",
+    "outputFormat": "Coincidence time in minutes.",
+    "constraints": "1 ≤ A,B ≤ 10^9.",
+    "hints": [
+      "Find the least common multiple.",
+      "Use Euclid’s GCD and compute A/gcd(A,B) × B with wide integers."
+    ],
+    "editorial": "Use Euclid’s GCD and compute A/gcd(A,B) × B with wide integers.",
+    "examples": [
+      {
+        "input": "12 18",
+        "output": "36"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "ramp-meter",
+    "title": "Ramp Meter",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays",
+      "Greedy"
+    ],
+    "summary": "A meter log must be nondecreasing.",
+    "statement": "A meter log must be nondecreasing. An operation increments one entry by one. Find the minimum number of operations needed to repair the log.",
+    "inputFormat": "N followed by N signed readings.",
+    "outputFormat": "Number of increments.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "At each position, there is a minimum final value imposed by the prior position.",
+      "Carry the prefix maximum, charging its difference with each lower original reading."
+    ],
+    "editorial": "Carry the prefix maximum, charging its difference with each lower original reading.",
+    "examples": [
+      {
+        "input": "5 3 2 5 1 7",
+        "output": "5"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "paired-receivers",
+    "title": "Paired Receivers",
+    "difficulty": "Easy",
+    "tags": [
+      "Sorting",
+      "Two Pointers"
+    ],
+    "summary": "Two receiver lists record the arrival times of the same number of clocks.",
+    "statement": "Two receiver lists record the arrival times of the same number of clocks. Pair each clock from the first list with a unique clock from the second list to minimize the total absolute gap.",
+    "inputFormat": "N followed by N times from each list.",
+    "outputFormat": "Minimum total gap.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Compare a pair of crossing matches with the uncrossed alternative.",
+      "Independently sort both lists and match positions. Uncrossing cannot increase the sum of absolute gaps."
+    ],
+    "editorial": "Independently sort both lists and match positions. Uncrossing cannot increase the sum of absolute gaps.",
+    "examples": [
+      {
+        "input": "3 4 2 8 1 7 9",
+        "output": "5"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "frost-log",
+    "title": "Frost Log",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays"
+    ],
+    "summary": "A sensor produces a signed reading each day.",
+    "statement": "A sensor produces a signed reading each day. Identify the longest contiguous run with every reading strictly below a supplied limit.",
+    "inputFormat": "N T followed by N readings.",
+    "outputFormat": "Length of the longest qualifying run.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Maintain the length of the qualifying suffix.",
+      "Increment the suffix counter below the limit; otherwise reset it. Keep the maximum."
+    ],
+    "editorial": "Increment the suffix counter below the limit; otherwise reset it. Keep the maximum.",
+    "examples": [
+      {
+        "input": "7 0 -1 -2 0 -5 -3 -4 5",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "ledger-floor",
+    "title": "Ledger Floor",
+    "difficulty": "Easy",
+    "tags": [
+      "Prefix Sums",
+      "Mathematics"
+    ],
+    "summary": "A reserve receives signed transfers in a fixed order.",
+    "statement": "A reserve receives signed transfers in a fixed order. Determine the minimum nonnegative starting reserve which keeps the balance nonnegative after every transfer.",
+    "inputFormat": "N followed by N signed transfers.",
+    "outputFormat": "Minimum starting reserve.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Consider the lowest absolute change to the reserve over any prefix.",
+      "Take the maximum of zero and the negation of the smallest prefix sum."
+    ],
+    "editorial": "Take the maximum of zero and the negation of the smallest prefix sum.",
+    "examples": [
+      {
+        "input": "4 -4 3 -5 2",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "format-station",
+    "title": "Format Station",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings"
+    ],
+    "summary": "A signal identifier consists of letters and dashes.",
+    "statement": "A signal identifier consists of letters and dashes. Remove each dash and uppercase the letter following it. If there are consecutive dashes, uppercase only the next letter.",
+    "inputFormat": "One token containing lowercase letters and dashes, with at least one letter.",
+    "outputFormat": "The normalized identifier.",
+    "constraints": "Length ≤ 200000.",
+    "hints": [
+      "Track whether a dash has occurred since the previous letter.",
+      "While traversing the string, mark that a dash was seen. Apply uppercase and clear the mark at the next letter."
+    ],
+    "editorial": "While traversing the string, mark that a dash was seen. Apply uppercase and clear the mark at the next letter.",
+    "examples": [
+      {
+        "input": "ab-cd--ef-",
+        "output": "abCdEf"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "frequency-hub",
+    "title": "Frequency Hub",
+    "difficulty": "Easy",
+    "tags": [
+      "Hashing",
+      "Arrays"
+    ],
+    "summary": "A log contains signed identifiers.",
+    "statement": "A log contains signed identifiers. Print the most frequent identifier. If several tie, prefer the numerically smallest.",
+    "inputFormat": "N followed by N identifiers.",
+    "outputFormat": "The selected identifier.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Count before applying the tie-break rule.",
+      "Choose the minimum identifier ordered by descending frequency and then ascending value."
+    ],
+    "editorial": "Choose the minimum identifier ordered by descending frequency and then ascending value.",
+    "examples": [
+      {
+        "input": "6 8 -1 8 -1 4 8",
+        "output": "8"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "binary-crate",
+    "title": "Binary Crate",
+    "difficulty": "Easy",
+    "tags": [
+      "Bit Manipulation"
+    ],
+    "summary": "Two equal-length binary crate labels can be transformed by flipping individual positions.",
+    "statement": "Two equal-length binary crate labels can be transformed by flipping individual positions. Count the fewest flips needed to make the first label match the second.",
+    "inputFormat": "Two equally long nonempty strings of 0 and 1.",
+    "outputFormat": "Number of flips.",
+    "constraints": "Length ≤ 200000.",
+    "hints": [
+      "A position that already matches needs no operation.",
+      "Count positions where the labels differ."
+    ],
+    "editorial": "Count positions where the labels differ.",
+    "examples": [
+      {
+        "input": "10101 11001",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "shortest-service",
+    "title": "Shortest Service Span",
+    "difficulty": "Medium",
+    "tags": [
+      "Sliding Window",
+      "Arrays"
+    ],
+    "summary": "Each service interval contributes a positive amount.",
+    "statement": "Each service interval contributes a positive amount. Find the shortest contiguous span whose total reaches a required budget, or return zero if there is no such span.",
+    "inputFormat": "N T followed by N positive amounts.",
+    "outputFormat": "Minimum span length, or 0.",
+    "constraints": "1 ≤ N ≤ 200000; 1 ≤ T ≤ 10^14; 1 ≤ amount ≤ 10^9.",
+    "hints": [
+      "Positivity makes window sums monotonic when either end advances.",
+      "Expand right until the budget is reached. Shrink from the left while valid, recording each minimal width."
+    ],
+    "editorial": "Expand right until the budget is reached. Shrink from the left while valid, recording each minimal width.",
+    "examples": [
+      {
+        "input": "6 10 1 2 7 1 4 6",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "tower-visibility",
+    "title": "Tower Visibility",
+    "difficulty": "Medium",
+    "tags": [
+      "Stacks",
+      "Advanced Algorithms"
+    ],
+    "summary": "For every tower in a line, find the index of the first tower strictly taller than it to its right.",
+    "statement": "For every tower in a line, find the index of the first tower strictly taller than it to its right. If none exists, write zero.",
+    "inputFormat": "N followed by N heights.",
+    "outputFormat": "N space-separated 1-based indices.",
+    "constraints": "1 ≤ N ≤ 200000; 1 ≤ height ≤ 10^9.",
+    "hints": [
+      "Unresolved towers can wait in height order until a taller one arrives.",
+      "Use a monotonic stack of indices. The current height resolves all strictly shorter heights on top."
+    ],
+    "editorial": "Use a monotonic stack of indices. The current height resolves all strictly shorter heights on top.",
+    "examples": [
+      {
+        "input": "5 3 1 3 5 2",
+        "output": "4 3 4 0 0"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "repeater-routes",
+    "title": "Repeater Routes",
+    "difficulty": "Medium",
+    "tags": [
+      "Graphs",
+      "Disjoint Set Union"
+    ],
+    "summary": "A network has undirected links between repeaters.",
+    "statement": "A network has undirected links between repeaters. Count how many additional links are needed to connect the entire network.",
+    "inputFormat": "N M followed by M undirected pairs.",
+    "outputFormat": "Minimum number of new links.",
+    "constraints": "1 ≤ N ≤ 200000; 0 ≤ M ≤ 300000; endpoints are 1-based.",
+    "hints": [
+      "Every link between two distinct components reduces the count by one.",
+      "Find connected components by iterative graph traversal. The answer is the component count minus one."
+    ],
+    "editorial": "Find connected components by iterative graph traversal. The answer is the component count minus one.",
+    "examples": [
+      {
+        "input": "5 2 1 2 2 4",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "recharge-windows",
+    "title": "Recharge Windows",
+    "difficulty": "Medium",
+    "tags": [
+      "Greedy",
+      "Sorting"
+    ],
+    "summary": "A rover can attend any charge window it can fit into its schedule.",
+    "statement": "A rover can attend any charge window it can fit into its schedule. Choose the maximum number of nonoverlapping windows; one may begin at the exact minute another ends.",
+    "inputFormat": "N followed by N pairs start end.",
+    "outputFormat": "Maximum chosen windows.",
+    "constraints": "1 ≤ N ≤ 200000; 0 ≤ start < end ≤ 10^9.",
+    "hints": [
+      "An early ending leaves more room for the remaining choices.",
+      "Sort by ending minute and take each compatible window. Exchanging any first choice for the earliest-ending window cannot hurt."
+    ],
+    "editorial": "Sort by ending minute and take each compatible window. Exchanging any first choice for the earliest-ending window cannot hurt.",
+    "examples": [
+      {
+        "input": "4 1 4 2 3 3 5 5 8",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "robot-rungs",
+    "title": "Robot Rungs",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming"
+    ],
+    "summary": "A robot must climb a series of rungs.",
+    "statement": "A robot must climb a series of rungs. With each move it climbs one or three rungs. Count the distinct move sequences reaching exactly N rungs.",
+    "inputFormat": "One integer N.",
+    "outputFormat": "Sequence count modulo 1000000007.",
+    "constraints": "0 ≤ N ≤ 200000.",
+    "hints": [
+      "Split sequences by whether their final move has length one or three.",
+      "Use dp[i] = dp[i−1] + dp[i−3], with one empty sequence at i = 0."
+    ],
+    "editorial": "Use dp[i] = dp[i−1] + dp[i−3], with one empty sequence at i = 0.",
+    "examples": [
+      {
+        "input": "5",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "silent-panels",
+    "title": "Silent Panels",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming",
+      "Arrays"
+    ],
+    "summary": "A row of panels has signed rewards.",
+    "statement": "A row of panels has signed rewards. Activate a set with no adjacent panels. Find the greatest reward possible, allowing the empty set.",
+    "inputFormat": "N followed by N signed rewards.",
+    "outputFormat": "Maximum obtainable reward.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "The last panel is either used, skipping its neighbor, or ignored.",
+      "Keep two prefix optima. For each panel take max(previous optimum, two-back optimum plus its reward)."
+    ],
+    "editorial": "Keep two prefix optima. For each panel take max(previous optimum, two-back optimum plus its reward).",
+    "examples": [
+      {
+        "input": "5 5 1 4 7 3",
+        "output": "12"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "pixel-transfers",
+    "title": "Pixel Transfers",
+    "difficulty": "Medium",
+    "tags": [
+      "Greedy",
+      "Mathematics"
+    ],
+    "summary": "Two images are encoded as equal-length integer arrays with equal totals.",
+    "statement": "Two images are encoded as equal-length integer arrays with equal totals. An operation moves one unit from any cell to a different cell. Transform the first image to the second with the minimum operations.",
+    "inputFormat": "N followed by both arrays of N nonnegative integers.",
+    "outputFormat": "Minimum number of transfers.",
+    "constraints": "1 ≤ N ≤ 200000; each value ≤ 10^9.",
+    "hints": [
+      "Every surplus can be routed directly to a deficit.",
+      "Sum positive differences. Each operation helps at most one such unit, and equal totals ensure matching deficits."
+    ],
+    "editorial": "Sum positive differences. Each operation helps at most one such unit, and equal totals ensure matching deficits.",
+    "examples": [
+      {
+        "input": "3 4 0 2 1 3 2",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "branch-inventory",
+    "title": "Branch Inventory",
+    "difficulty": "Medium",
+    "tags": [
+      "Trees",
+      "Recursion"
+    ],
+    "summary": "A rooted tree is numbered so that every node’s parent has a smaller number.",
+    "statement": "A rooted tree is numbered so that every node’s parent has a smaller number. For a requested node, find its subtree size including itself.",
+    "inputFormat": "N Q followed by the parents of nodes 2 through N. Q is the requested node number.",
+    "outputFormat": "Number of nodes in that subtree.",
+    "constraints": "1 ≤ Q ≤ N ≤ 200000; node 1 is root.",
+    "hints": [
+      "A descending pass visits descendants before their parents.",
+      "Initialize each size to one. Traverse node numbers backwards and add each size to its parent’s size."
+    ],
+    "editorial": "Initialize each size to one. Traverse node numbers backwards and add each size to its parent’s size.",
+    "examples": [
+      {
+        "input": "6 2 1 1 2 2 3",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "dictionary-sector",
+    "title": "Dictionary Sector",
+    "difficulty": "Medium",
+    "tags": [
+      "Tries",
+      "Strings"
+    ],
+    "summary": "A prefix index stores a set of station names.",
+    "statement": "A prefix index stores a set of station names. Count how many names begin with the query prefix. Each given name is unique.",
+    "inputFormat": "N P followed by N lowercase names.",
+    "outputFormat": "Number of matching names.",
+    "constraints": "1 ≤ N ≤ 200000; total input characters ≤ 1000000.",
+    "hints": [
+      "Only the query branch is needed for a single prefix.",
+      "With one query, scan names and check their prefixes. A trie storing subtree counts is preferable for many queries over the same dictionary."
+    ],
+    "editorial": "With one query, scan names and check their prefixes. A trie storing subtree counts is preferable for many queries over the same dictionary.",
+    "examples": [
+      {
+        "input": "4 ab aba abc aa z",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "frequency-midpoint",
+    "title": "Frequency Midpoint",
+    "difficulty": "Medium",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ],
+    "summary": "A sorted list records sensor frequencies.",
+    "statement": "A sorted list records sensor frequencies. Find how many readings lie in a closed range from L to R.",
+    "inputFormat": "N L R followed by N sorted signed integers.",
+    "outputFormat": "Number of readings in the range.",
+    "constraints": "1 ≤ N ≤ 200000; −10^9 ≤ L ≤ R ≤ 10^9.",
+    "hints": [
+      "Find the first position inside the range and the first position past it.",
+      "Subtract lower_bound(L) from upper_bound(R)."
+    ],
+    "editorial": "Subtract lower_bound(L) from upper_bound(R).",
+    "examples": [
+      {
+        "input": "6 2 5 1 2 2 5 7 8",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "echo-reconstruction",
+    "title": "Echo Reconstruction",
+    "difficulty": "Medium",
+    "tags": [
+      "Strings",
+      "Hashing"
+    ],
+    "summary": "An encoded message repeats a simple base pattern if the entire message is a concatenation of two or more copies of the same shorter string.",
+    "statement": "An encoded message repeats a simple base pattern if the entire message is a concatenation of two or more copies of the same shorter string. Find the shortest base pattern length, using the whole length when no shorter pattern works.",
+    "inputFormat": "One lowercase string.",
+    "outputFormat": "The minimum base length.",
+    "constraints": "Length from 1 through 200000.",
+    "hints": [
+      "A long matching prefix and suffix provide a candidate period.",
+      "Compute the prefix function in linear time. Let p = n − pi[n−1]. If p divides n use p, otherwise use n."
+    ],
+    "editorial": "Compute the prefix function in linear time. Let p = n − pi[n−1]. If p divides n use p, otherwise use n.",
+    "examples": [
+      {
+        "input": "abcabcabc",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "packing-lanes",
+    "title": "Packing Lanes",
+    "difficulty": "Medium",
+    "tags": [
+      "Binary Search",
+      "Greedy"
+    ],
+    "summary": "A fixed parcel sequence must be cut into at most K consecutive shipments.",
+    "statement": "A fixed parcel sequence must be cut into at most K consecutive shipments. Find the smallest truck capacity which can handle the sequence without splitting parcels.",
+    "inputFormat": "N K followed by N parcel weights.",
+    "outputFormat": "Minimum required capacity.",
+    "constraints": "1 ≤ K ≤ N ≤ 200000; 1 ≤ weight ≤ 10^9.",
+    "hints": [
+      "A capacity is feasible if every parcel fits and a greedy grouping uses at most K shipments.",
+      "Binary-search the capacity from maximum weight to total weight. Fill each current shipment as much as possible before starting another."
+    ],
+    "editorial": "Binary-search the capacity from maximum weight to total weight. Fill each current shipment as much as possible before starting another.",
+    "examples": [
+      {
+        "input": "5 3 7 2 5 10 8",
+        "output": "14"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "peak-bandwidth",
+    "title": "Peak Bandwidth",
+    "difficulty": "Medium",
+    "tags": [
+      "Arrays",
+      "Dynamic Programming"
+    ],
+    "summary": "Each minute grants or costs a signed bandwidth amount.",
+    "statement": "Each minute grants or costs a signed bandwidth amount. Select a nonempty contiguous interval to maximize the total bandwidth.",
+    "inputFormat": "N followed by N signed amounts.",
+    "outputFormat": "Maximum interval sum.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Consider the best interval ending at the current minute.",
+      "Maintain the best ending sum by taking the larger of the new value alone and the old sum plus the new value."
+    ],
+    "editorial": "Maintain the best ending sum by taking the larger of the new value alone and the old sum plus the new value.",
+    "examples": [
+      {
+        "input": "6 -3 4 -1 8 -9 3",
+        "output": "11"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "mineral-partition",
+    "title": "Mineral Partition",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming",
+      "Backtracking"
+    ],
+    "summary": "Split a batch of mineral samples into two groups of equal total mass, using every sample exactly once.",
+    "statement": "Split a batch of mineral samples into two groups of equal total mass, using every sample exactly once. Determine if this is possible.",
+    "inputFormat": "N followed by N positive masses.",
+    "outputFormat": "YES or NO.",
+    "constraints": "1 ≤ N ≤ 200; total mass ≤ 50000.",
+    "hints": [
+      "If the total is even, search for a subset of exactly half the mass.",
+      "Track reachable sums via a bitset. A left shift by a new weight transfers all prior states to states that include it."
+    ],
+    "editorial": "Track reachable sums via a bitset. A left shift by a new weight transfers all prior states to states that include it.",
+    "examples": [
+      {
+        "input": "4 1 5 11 5",
+        "output": "YES"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "slug": "operator-bridge",
+    "title": "Operator Bridge",
+    "difficulty": "Medium",
+    "tags": [
+      "Graphs",
+      "Greedy"
+    ],
+    "summary": "Undirected links have nonnegative tolls.",
+    "statement": "Undirected links have nonnegative tolls. Find the cheapest toll sum from station 1 to station N, or −1 if none exists.",
+    "inputFormat": "N M followed by M triples u v toll.",
+    "outputFormat": "Minimum cost or −1.",
+    "constraints": "2 ≤ N ≤ 200000; 0 ≤ M ≤ 300000; 0 ≤ toll ≤ 10^9.",
+    "hints": [
+      "Settle stations in increasing tentative cost.",
+      "Dijkstra’s algorithm with a min-heap is correct since all edges have nonnegative weights."
+    ],
+    "editorial": "Dijkstra’s algorithm with a min-heap is correct since all edges have nonnegative weights.",
+    "examples": [
+      {
+        "input": "4 4 1 2 3 2 4 7 1 3 8 3 4 1",
+        "output": "9"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "rank-drift",
+    "title": "Rank Drift",
+    "difficulty": "Medium",
+    "tags": [
+      "Binary Search",
+      "Advanced Algorithms"
+    ],
+    "summary": "A signed sequence is processed from left to right.",
+    "statement": "A signed sequence is processed from left to right. Select as many readings as possible such that the selected values are strictly increasing in their original order.",
+    "inputFormat": "N followed by N signed readings.",
+    "outputFormat": "Maximum selection size.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "For each attainable length, only its smallest tail matters.",
+      "Maintain sorted minimum tails by replacing the first value at least the next reading, or appending if none exists."
+    ],
+    "editorial": "Maintain sorted minimum tails by replacing the first value at least the next reading, or appending if none exists.",
+    "examples": [
+      {
+        "input": "6 3 1 5 2 6 4",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "range-audit",
+    "title": "Range Audit",
+    "difficulty": "Medium",
+    "tags": [
+      "Prefix Sums",
+      "Segment Trees"
+    ],
+    "summary": "A meter records daily signed adjustments.",
+    "statement": "A meter records daily signed adjustments. For each requested inclusive date range, report the sum of adjustments.",
+    "inputFormat": "N Q followed by N adjustments and Q pairs L R, using 1-based dates.",
+    "outputFormat": "Q space-separated range sums.",
+    "constraints": "1 ≤ N,Q ≤ 200000; magnitudes ≤ 10^9; 1 ≤ L ≤ R ≤ N.",
+    "hints": [
+      "Prefix sums turn an interval into a difference between two values.",
+      "After a single prefix sum pass, query each range using prefix[R] − prefix[L−1]."
+    ],
+    "editorial": "After a single prefix sum pass, query each range using prefix[R] − prefix[L−1].",
+    "examples": [
+      {
+        "input": "4 2 2 -3 7 1 1 3 2 4",
+        "output": "6 5"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "weighted-checkpoints",
+    "title": "Weighted Checkpoints",
+    "difficulty": "Hard",
+    "tags": [
+      "Dynamic Programming",
+      "Binary Search"
+    ],
+    "summary": "A racer can join any timed track session and receives its signed reward on completion.",
+    "statement": "A racer can join any timed track session and receives its signed reward on completion. Pick nonoverlapping sessions with maximum total reward. A session may start when another ends.",
+    "inputFormat": "N followed by N triples start end reward.",
+    "outputFormat": "Maximum total reward. Choosing nothing is allowed.",
+    "constraints": "1 ≤ N ≤ 200000; 0 ≤ start < end ≤ 10^9; reward magnitude ≤ 10^9.",
+    "hints": [
+      "Sort by end time and identify the last compatible prior session via binary search.",
+      "For the i-th session, compare skipping it with taking its reward plus the optimum ending before its start."
+    ],
+    "editorial": "For the i-th session, compare skipping it with taking its reward plus the optimum ending before its start.",
+    "examples": [
+      {
+        "input": "4 0 3 7 0 6 15 3 4 7 4 6 8",
+        "output": "22"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "airlock-order",
+    "title": "Airlock Order",
+    "difficulty": "Medium",
+    "tags": [
+      "Graphs",
+      "Queues"
+    ],
+    "summary": "Airlocks have prerequisite relations.",
+    "statement": "Airlocks have prerequisite relations. An ordered pair u v means u must open before v. Determine whether all airlocks can be opened legally.",
+    "inputFormat": "N M followed by M ordered prerequisite pairs.",
+    "outputFormat": "POSSIBLE or BLOCKED.",
+    "constraints": "1 ≤ N ≤ 200000; 0 ≤ M ≤ 300000.",
+    "hints": [
+      "An airlock with no remaining prerequisites can be opened next.",
+      "Use Kahn’s topological ordering algorithm. A cycle prevents any full ordering."
+    ],
+    "editorial": "Use Kahn’s topological ordering algorithm. A cycle prevents any full ordering.",
+    "examples": [
+      {
+        "input": "3 2 1 2 2 3",
+        "output": "POSSIBLE"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "ridge-prominence",
+    "title": "Ridge Prominence",
+    "difficulty": "Hard",
+    "tags": [
+      "Stacks",
+      "Advanced Algorithms"
+    ],
+    "summary": "A land profile consists of unit-width bars.",
+    "statement": "A land profile consists of unit-width bars. Find the largest axis-aligned rectangle that fits under consecutive bars, with its base on the ground.",
+    "inputFormat": "N followed by N nonnegative heights.",
+    "outputFormat": "Largest possible rectangle area.",
+    "constraints": "1 ≤ N ≤ 200000; height ≤ 10^9.",
+    "hints": [
+      "For every bar, consider how far its height can extend before meeting a shorter bar.",
+      "Store increasing-height indices. When a shorter bar arrives, each popped bar now knows both boundaries."
+    ],
+    "editorial": "Store increasing-height indices. When a shorter bar arrives, each popped bar now knows both boundaries.",
+    "examples": [
+      {
+        "input": "6 2 1 5 6 2 3",
+        "output": "10"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "tunnel-budget",
+    "title": "Tunnel Budget",
+    "difficulty": "Hard",
+    "tags": [
+      "Graphs",
+      "Disjoint Set Union"
+    ],
+    "summary": "A survey proposes undirected passages with signed construction cost.",
+    "statement": "A survey proposes undirected passages with signed construction cost. Choose a set that connects every terminal with no cycles. Find its minimum total cost, or write IMPOSSIBLE.",
+    "inputFormat": "N M followed by M triples u v cost.",
+    "outputFormat": "Minimum cost or IMPOSSIBLE.",
+    "constraints": "1 ≤ N ≤ 200000; 0 ≤ M ≤ 300000; cost magnitude ≤ 10^9.",
+    "hints": [
+      "Prefer cheap passages that combine previously disconnected components.",
+      "Kruskal’s algorithm sorts passages and uses a disjoint-set forest. A full spanning tree adds exactly N−1 edges."
+    ],
+    "editorial": "Kruskal’s algorithm sorts passages and uses a disjoint-set forest. A full spanning tree adds exactly N−1 edges.",
+    "examples": [
+      {
+        "input": "4 5 1 2 1 1 3 5 2 3 2 2 4 7 3 4 3",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "slug": "telemetry-inversions",
+    "title": "Telemetry Inversions",
+    "difficulty": "Hard",
+    "tags": [
+      "Segment Trees",
+      "Sorting"
+    ],
+    "summary": "Each earlier reading contributes one inversion for every strictly smaller later reading.",
+    "statement": "Each earlier reading contributes one inversion for every strictly smaller later reading. Count inversions in the entire sequence.",
+    "inputFormat": "N followed by N signed readings.",
+    "outputFormat": "Number of inversions.",
+    "constraints": "1 ≤ N ≤ 200000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Use coordinate compression so a compact tree can represent counts.",
+      "Scan from right to left. Query a Fenwick tree for the number of strictly smaller seen ranks, then increment the current rank."
+    ],
+    "editorial": "Scan from right to left. Query a Fenwick tree for the number of strictly smaller seen ranks, then increment the current rank.",
+    "examples": [
+      {
+        "input": "5 5 1 4 2 3",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "slug": "pressure-domain",
+    "title": "Pressure Domain",
+    "difficulty": "Hard",
+    "tags": [
+      "Dynamic Programming",
+      "Backtracking"
+    ],
+    "summary": "N equipment modules each need a distinct slot.",
+    "statement": "N equipment modules each need a distinct slot. For every module, a bitmask encodes allowed slots. Count complete valid assignments.",
+    "inputFormat": "N followed by N decimal bitmasks whose low N bits describe the allowed slots.",
+    "outputFormat": "Assignment count modulo 1000000007.",
+    "constraints": "1 ≤ N ≤ 18; each mask fits N bits.",
+    "hints": [
+      "The set of used slots determines the next module index.",
+      "Use subset DP. For each used mask, add its count to each state obtained by allocating an allowed free slot."
+    ],
+    "editorial": "Use subset DP. For each used mask, add its count to each state obtained by allocating an allowed free slot.",
+    "examples": [
+      {
+        "input": "3 3 6 5",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "slug": "twin-carriers",
+    "title": "Twin Carriers",
+    "difficulty": "Medium",
+    "tags": [
+      "Two Pointers",
+      "Greedy"
+    ],
+    "summary": "A carrier has a load limit and can transport at most two units per trip.",
+    "statement": "A carrier has a load limit and can transport at most two units per trip. Every unit fits individually. Minimize the number of trips.",
+    "inputFormat": "N W followed by N unit weights.",
+    "outputFormat": "Minimum trip count.",
+    "constraints": "1 ≤ N ≤ 200000; 1 ≤ weight ≤ W ≤ 10^9.",
+    "hints": [
+      "Try combining the heaviest remaining unit with the lightest.",
+      "If the lightest cannot fit with the heaviest then nobody can. Otherwise take both in the same trip."
+    ],
+    "editorial": "If the lightest cannot fit with the heaviest then nobody can. Otherwise take both in the same trip.",
+    "examples": [
+      {
+        "input": "5 10 2 3 8 6 7",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "slug": "auxiliary-ports",
+    "title": "Auxiliary Ports",
+    "difficulty": "Medium",
+    "tags": [
+      "Binary Search Trees",
+      "Trees"
+    ],
+    "summary": "Insert distinct port codes into a binary search tree in the given order.",
+    "statement": "Insert distinct port codes into a binary search tree in the given order. Report the depth of the last code, with root depth zero.",
+    "inputFormat": "N followed by N distinct signed codes.",
+    "outputFormat": "The depth of the last inserted code.",
+    "constraints": "1 ≤ N ≤ 4000; magnitudes ≤ 10^9.",
+    "hints": [
+      "Follow smaller codes left and larger codes right from the root.",
+      "Construct child links as you insert. The final traversal edge count is the requested depth."
+    ],
+    "editorial": "Construct child links as you insert. The final traversal edge count is the requested depth.",
+    "examples": [
+      {
+        "input": "6 9 2 11 4 3 5",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "slug": "coolant-digits",
+    "title": "Coolant Digits",
+    "difficulty": "Easy",
+    "tags": [
+      "Mathematics",
+      "Recursion"
+    ],
+    "summary": "An integer gauge code is printed with no sign or leading zeros except the code zero.",
+    "statement": "An integer gauge code is printed with no sign or leading zeros except the code zero. Repeatedly sum its decimal digits until a single digit remains.",
+    "inputFormat": "One nonnegative decimal integer.",
+    "outputFormat": "Final single digit.",
+    "constraints": "Up to 200000 decimal digits.",
+    "hints": [
+      "A number and its sum of digits share the same remainder modulo nine.",
+      "Sum the digit values modulo nine. The all-zero case returns zero and any positive multiple of nine returns nine."
+    ],
+    "editorial": "Sum the digit values modulo nine. The all-zero case returns zero and any positive multiple of nine returns nine.",
+    "examples": [
+      {
+        "input": "98765",
+        "output": "8"
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "slug": "alpha-chain",
+    "title": "Alpha Chain",
+    "difficulty": "Easy",
+    "tags": [
+      "Linked Lists",
+      "Graphs"
+    ],
+    "summary": "A record table maps each entry to the next 1-based index, using 0 to terminate.",
+    "statement": "A record table maps each entry to the next 1-based index, using 0 to terminate. Starting at record 1, count distinct entries visited before termination or the first repeated entry.",
+    "inputFormat": "N followed by N successor indices.",
+    "outputFormat": "Number of distinct entries visited.",
+    "constraints": "1 ≤ N ≤ 200000; each successor lies from 0 through N.",
+    "hints": [
+      "Each index needs to be counted at most once.",
+      "Advance one successor at a time and store visited indices. Stop at zero or a repetition."
+    ],
+    "editorial": "Advance one successor at a time and store visited indices. Stop at zero or a repetition.",
+    "examples": [
+      {
+        "input": "5 2 4 5 2 0",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "slug": "sector-components",
+    "title": "Sector Components",
+    "difficulty": "Medium",
+    "tags": [
+      "Graphs",
+      "Disjoint Set Union"
+    ],
+    "summary": "Commands connect two network sectors or ask whether two currently share a connected component.",
+    "statement": "Commands connect two network sectors or ask whether two currently share a connected component.",
+    "inputFormat": "N Q followed by Q triples op u v. Use J to join and A to ask.",
+    "outputFormat": "Space-separated YES or NO answers in query order.",
+    "constraints": "1 ≤ N,Q ≤ 200000; at least one A command; nodes are 1-based.",
+    "hints": [
+      "Merging components changes the representative of only one side.",
+      "Use disjoint sets with path compression and union by size for each online command."
+    ],
+    "editorial": "Use disjoint sets with path compression and union by size for each online command.",
+    "examples": [
+      {
+        "input": "4 4 A 1 2 J 1 2 J 2 3 A 1 3",
+        "output": "NO YES"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "radio-merger",
+    "title": "Radio Merger",
+    "difficulty": "Medium",
+    "tags": [
+      "Greedy",
+      "Queues"
+    ],
+    "summary": "Merge named radio chunks until one remains.",
+    "statement": "Merge named radio chunks until one remains. A merge costs the sum of the two current chunk sizes and produces a chunk of that combined size. Minimize total cost.",
+    "inputFormat": "N followed by N positive lengths.",
+    "outputFormat": "Minimum total merge cost.",
+    "constraints": "1 ≤ N ≤ 200000; length ≤ 10^9.",
+    "hints": [
+      "The smallest items may end up participating in the largest number of merges.",
+      "Repeatedly remove and merge the two smallest items using a min-heap."
+    ],
+    "editorial": "Repeatedly remove and merge the two smallest items using a min-heap.",
+    "examples": [
+      {
+        "input": "4 1 2 3 4",
+        "output": "19"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "corridor-sentries",
+    "title": "Corridor Sentries",
+    "difficulty": "Hard",
+    "tags": [
+      "Backtracking",
+      "Bit Manipulation"
+    ],
+    "summary": "An N by N floor needs one sentry per row and per column.",
+    "statement": "An N by N floor needs one sentry per row and per column. No pair may be on the same diagonal. Count the possible layouts.",
+    "inputFormat": "One integer N.",
+    "outputFormat": "The number of valid layouts.",
+    "constraints": "1 ≤ N ≤ 12.",
+    "hints": [
+      "Process rows in order, carrying unavailable columns and the two diagonal directions.",
+      "Use bit masks to generate only valid columns. Shift blocked diagonals one step outward before recursing to the next row."
+    ],
+    "editorial": "Use bit masks to generate only valid columns. Shift blocked diagonals one step outward before recursing to the next row.",
+    "examples": [
+      {
+        "input": "4",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "matrix-packets",
+    "title": "Matrix Packets",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming",
+      "Arrays"
+    ],
+    "summary": "Choose a path from the upper-left to the lower-right of a signed reward grid.",
+    "statement": "Choose a path from the upper-left to the lower-right of a signed reward grid. Each move goes down or right, and all visited cells contribute to the reward.",
+    "inputFormat": "R C followed by the grid in row-major order.",
+    "outputFormat": "Maximum path reward.",
+    "constraints": "1 ≤ R,C; R × C ≤ 200000; value magnitude ≤ 10^9.",
+    "hints": [
+      "Each cell’s best route must arrive immediately from above or left.",
+      "Maintain the best reward for the current and previous row, using negative infinity for impossible predecessors."
+    ],
+    "editorial": "Maintain the best reward for the current and previous row, using negative infinity for impossible predecessors.",
+    "examples": [
+      {
+        "input": "2 3 1 -4 7 2 3 1",
+        "output": "7"
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "replica-span",
+    "title": "Replica Span",
+    "difficulty": "Hard",
+    "tags": [
+      "Sliding Window",
+      "Strings"
+    ],
+    "summary": "A sequence of lowercase identifiers contains multiple replicas of a target multiset.",
+    "statement": "A sequence of lowercase identifiers contains multiple replicas of a target multiset. Find the shortest contiguous span containing at least the target count of every letter.",
+    "inputFormat": "Two nonempty lowercase tokens: the source then the target.",
+    "outputFormat": "Minimum span length, or 0 if no span qualifies.",
+    "constraints": "Both lengths ≤ 200000.",
+    "hints": [
+      "Track how many individual required letters remain unmatched, including repeated letters.",
+      "Expand the window until all requirements are met, then shrink while maintaining counts. Each pointer advances at most the source length."
+    ],
+    "editorial": "Expand the window until all requirements are met, then shrink while maintaining counts. Each pointer advances at most the source length.",
+    "examples": [
+      {
+        "input": "abzzaba aab",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "duplicate-badges",
+    "title": "Duplicate Badges",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays",
+      "Hashing"
+    ],
+    "summary": "A gate recorded one badge number per arrival.",
+    "statement": "A gate recorded one badge number per arrival. Report whether any badge appears more than once.",
+    "inputFormat": "N followed by the N badge numbers.",
+    "outputFormat": "Print YES for a repeat or NO otherwise.",
+    "constraints": "1 <= N <= 200000. Badge numbers fit in signed 32-bit integers.",
+    "hints": [
+      "Remember the IDs you have already encountered.",
+      "Insert into a set while scanning. A repeated value is exactly a failed insertion."
+    ],
+    "editorial": "Insert into a set while scanning. A repeated value is exactly a failed insertion.",
+    "examples": [
+      {
+        "input": "6 8 2 4 8 1 3",
+        "output": "YES"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "slug": "reversed-beacon",
+    "title": "Reversed Beacon",
+    "difficulty": "Easy",
+    "tags": [
+      "Mathematics"
+    ],
+    "summary": "Reverse the digits of a signed beacon code, preserving its sign and dropping leading zeros after the reversal.",
+    "statement": "Reverse the digits of a signed beacon code, preserving its sign and dropping leading zeros after the reversal. Output zero if the reversal exceeds the signed 32-bit range.",
+    "inputFormat": "One signed integer X.",
+    "outputFormat": "The reversed code or 0 when outside the range.",
+    "constraints": "-2147483648 <= X <= 2147483647.",
+    "hints": [
+      "Reverse the unsigned magnitude first.",
+      "Compute the reversed decimal magnitude, restore the sign, and check both signed boundaries."
+    ],
+    "editorial": "Compute the reversed decimal magnitude, restore the sign, and check both signed boundaries.",
+    "examples": [
+      {
+        "input": "-180",
+        "output": "-81"
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "slug": "market-cycle",
+    "title": "Market Cycle",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays",
+      "Greedy"
+    ],
+    "summary": "A power broker may buy one unit on one day and sell it on a later day.",
+    "statement": "A power broker may buy one unit on one day and sell it on a later day. Find the highest profit, allowing the broker to skip the trade.",
+    "inputFormat": "N followed by N daily prices in chronological order.",
+    "outputFormat": "A nonnegative integer profit.",
+    "constraints": "1 <= N <= 200000; 0 <= price <= 10^9.",
+    "hints": [
+      "At each sale date, only the cheapest earlier purchase matters.",
+      "Maintain the smallest price seen so far and update the best profit as you scan."
+    ],
+    "editorial": "Maintain the smallest price seen so far and update the best profit as you scan.",
+    "examples": [
+      {
+        "input": "6 9 4 7 2 8 5",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "slug": "unified-register",
+    "title": "Unified Register",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays",
+      "Two Pointers"
+    ],
+    "summary": "Two office registers list sorted serial numbers.",
+    "statement": "Two office registers list sorted serial numbers. Merge them into one increasing register containing each serial once.",
+    "inputFormat": "N M followed by N sorted integers and then M sorted integers.",
+    "outputFormat": "Print the merged distinct serials in increasing order, space-separated.",
+    "constraints": "0 <= N,M <= 200000. At least one serial exists.",
+    "hints": [
+      "Always take the smaller of the two current numbers.",
+      "Merge in linear time with two pointers and skip any value equal to the last output."
+    ],
+    "editorial": "Merge in linear time with two pointers and skip any value equal to the last output.",
+    "examples": [
+      {
+        "input": "4 5 1 1 5 9 1 3 3 7 9",
+        "output": "1 3 5 7 9"
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "slug": "shared-deliveries",
+    "title": "Shared Deliveries",
+    "difficulty": "Easy",
+    "tags": [
+      "Hashing",
+      "Sorting"
+    ],
+    "summary": "Two courier manifests list parcel categories.",
+    "statement": "Two courier manifests list parcel categories. Pair parcels of the same category across manifests without reusing a parcel. List the category of every possible pair in increasing order.",
+    "inputFormat": "N M followed by N then M category numbers.",
+    "outputFormat": "Space-separated categories, or NONE if there is no pair.",
+    "constraints": "0 <= N,M <= 200000; category numbers fit in signed 32 bits.",
+    "hints": [
+      "A category contributes the smaller of its two occurrence counts.",
+      "Count both manifests, intersect the counts, and emit categories in sorted order."
+    ],
+    "editorial": "Count both manifests, intersect the counts, and emit categories in sorted order.",
+    "examples": [
+      {
+        "input": "5 4 3 9 3 1 7 3 7 7 3",
+        "output": "3 3 7"
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "branching-paths",
+    "title": "Branching Paths",
+    "difficulty": "Easy",
+    "tags": [
+      "Dynamic Programming",
+      "Mathematics"
+    ],
+    "summary": "A route has N turns, each left or right.",
+    "statement": "A route has N turns, each left or right. For every possible number of right turns from 0 through N, count how many distinct routes have that number.",
+    "inputFormat": "One integer N.",
+    "outputFormat": "N+1 counts in order, separated by spaces.",
+    "constraints": "0 <= N <= 60.",
+    "hints": [
+      "Choosing which positions turn right completely determines a route.",
+      "Use successive binomial coefficients. Start at one and multiply by (N-k)/(k+1) to obtain the next count."
+    ],
+    "editorial": "Use successive binomial coefficients. Start at one and multiply by (N-k)/(k+1) to obtain the next count.",
+    "examples": [
+      {
+        "input": "4",
+        "output": "1 4 6 4 1"
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "active-switches",
+    "title": "Active Switches",
+    "difficulty": "Easy",
+    "tags": [
+      "Bit Manipulation",
+      "Dynamic Programming"
+    ],
+    "summary": "A switchboard cycles through every mask from zero to N.",
+    "statement": "A switchboard cycles through every mask from zero to N. Report the number of switches that are on for each mask.",
+    "inputFormat": "One nonnegative integer N.",
+    "outputFormat": "N+1 counts in increasing order of the mask.",
+    "constraints": "0 <= N <= 150000.",
+    "hints": [
+      "Shifting a mask right drops only its lowest bit.",
+      "Build counts with count[x] = count[x//2] + x%2."
+    ],
+    "editorial": "Build counts with count[x] = count[x//2] + x%2.",
+    "examples": [
+      {
+        "input": "6",
+        "output": "0 1 1 2 1 2 2"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "perfect-doubling",
+    "title": "Perfect Doubling",
+    "difficulty": "Easy",
+    "tags": [
+      "Bit Manipulation"
+    ],
+    "summary": "A display starts at one.",
+    "statement": "A display starts at one. Each update doubles it. Decide whether the requested signed reading can appear exactly.",
+    "inputFormat": "One integer X.",
+    "outputFormat": "YES when reachable, otherwise NO.",
+    "constraints": "-10^18 <= X <= 10^18.",
+    "hints": [
+      "Every reachable reading has exactly one set bit.",
+      "Require a positive value and use x AND (x−1) to clear the lowest set bit."
+    ],
+    "editorial": "Require a positive value and use x AND (x−1) to clear the lowest set bit.",
+    "examples": [
+      {
+        "input": "128",
+        "output": "YES"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "stone-inscription",
+    "title": "Stone Inscription",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings",
+      "Mathematics"
+    ],
+    "summary": "Decode a Roman numeral on a museum stone.",
+    "statement": "Decode a Roman numeral on a museum stone. A smaller symbol placed immediately before a larger one subtracts its value. Every other symbol adds its value.",
+    "inputFormat": "One valid canonical Roman numeral over I V X L C D M.",
+    "outputFormat": "Its decimal value.",
+    "constraints": "The inscription represents an integer from 1 to 3999.",
+    "hints": [
+      "The next character tells you whether to add or subtract the current value.",
+      "Convert each symbol to its value and negate it precisely when the next value is larger."
+    ],
+    "editorial": "Convert each symbol to its value and negate it precisely when the next value is larger.",
+    "examples": [
+      {
+        "input": "XIV",
+        "output": "14"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "prefix-banners",
+    "title": "Prefix Banners",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings",
+      "Tries"
+    ],
+    "summary": "A group of event banners each begins with an uppercase name.",
+    "statement": "A group of event banners each begins with an uppercase name. Find the longest initial string shared by every banner name.",
+    "inputFormat": "N followed by N nonempty uppercase words.",
+    "outputFormat": "The shared prefix, or NONE if it is empty.",
+    "constraints": "1 <= N <= 200000. Total word length <= 500000.",
+    "hints": [
+      "In sorted order, only the first and last words can limit the answer.",
+      "Compare the smallest and largest words character by character until they differ."
+    ],
+    "editorial": "Compare the smallest and largest words character by character until they differ.",
+    "examples": [
+      {
+        "input": "3 ALPHA ALPINE ALPACA",
+        "output": "ALP"
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "token-tail",
+    "title": "Token Tail",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings"
+    ],
+    "summary": "A scanner passes a row of letters and hyphens to a decoder.",
+    "statement": "A scanner passes a row of letters and hyphens to a decoder. Hyphens separate words and may repeat. Return the length of the final word.",
+    "inputFormat": "One nonempty string of lowercase letters and hyphens containing at least one letter.",
+    "outputFormat": "The number of letters in the final word.",
+    "constraints": "String length <= 200000.",
+    "hints": [
+      "Ignore trailing separators before counting.",
+      "Scan backward past trailing hyphens, then count characters up to the next separator."
+    ],
+    "editorial": "Scan backward past trailing hyphens, then count characters up to the next separator.",
+    "examples": [
+      {
+        "input": "blue--sky---",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "unanimous-channel",
+    "title": "Unanimous Channel",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays",
+      "Hashing"
+    ],
+    "summary": "A radio logged a list of selected frequencies.",
+    "statement": "A radio logged a list of selected frequencies. Find a frequency chosen by strictly more than half the listeners, if one exists.",
+    "inputFormat": "N followed by N integer frequencies.",
+    "outputFormat": "The majority frequency, or NONE.",
+    "constraints": "1 <= N <= 200000. Frequencies fit signed 32 bits.",
+    "hints": [
+      "There can be at most one strict majority.",
+      "Use Boyer–Moore cancellation to find a candidate, then count to confirm it exceeds half."
+    ],
+    "editorial": "Use Boyer–Moore cancellation to find a candidate, then count to confirm it exceeds half.",
+    "examples": [
+      {
+        "input": "5 9 1 9 2 9",
+        "output": "9"
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "missing-locker",
+    "title": "Missing Locker",
+    "difficulty": "Easy",
+    "tags": [
+      "Arrays",
+      "Bit Manipulation"
+    ],
+    "summary": "A locker ledger should contain every label from zero through N.",
+    "statement": "A locker ledger should contain every label from zero through N. The auditor finds N distinct labels from that range. Identify the missing one.",
+    "inputFormat": "N followed by N distinct locker labels in the range [0,N].",
+    "outputFormat": "The missing label.",
+    "constraints": "1 <= N <= 200000.",
+    "hints": [
+      "Compare the expected sum with the recorded sum.",
+      "Subtract the list sum from N(N+1)/2 using wide integer arithmetic."
+    ],
+    "editorial": "Subtract the list sum from N(N+1)/2 using wide integer arithmetic.",
+    "examples": [
+      {
+        "input": "5 4 0 3 1 5",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "unpaired-key",
+    "title": "Unpaired Key",
+    "difficulty": "Easy",
+    "tags": [
+      "Bit Manipulation"
+    ],
+    "summary": "A key scanner logged every code exactly twice except one code, which appears once.",
+    "statement": "A key scanner logged every code exactly twice except one code, which appears once. Identify that single code.",
+    "inputFormat": "N followed by N signed key codes.",
+    "outputFormat": "The code occurring once.",
+    "constraints": "1 <= N <= 200001. Codes fit signed 32 bits.",
+    "hints": [
+      "Two equal values cancel under bitwise XOR.",
+      "XOR every code. Only the unpaired code contributes to the result."
+    ],
+    "editorial": "XOR every code. Only the unpaired code contributes to the result.",
+    "examples": [
+      {
+        "input": "7 8 4 -5 8 9 4 9",
+        "output": "-5"
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "binary-credit",
+    "title": "Binary Credit",
+    "difficulty": "Easy",
+    "tags": [
+      "Strings",
+      "Mathematics"
+    ],
+    "summary": "Two meters submit nonnegative balances using only zero and one.",
+    "statement": "Two meters submit nonnegative balances using only zero and one. Add them and write the result in binary without unnecessary leading zeros.",
+    "inputFormat": "Two binary strings, each optionally padded with zeros.",
+    "outputFormat": "Their binary sum.",
+    "constraints": "1 <= length of each string <= 200000.",
+    "hints": [
+      "Work from the least significant digit and track one carry bit.",
+      "Add corresponding bits and carry, then reverse the digits of the result. Normalize zero to a single digit."
+    ],
+    "editorial": "Add corresponding bits and carry, then reverse the digits of the result. Normalize zero to a single digit.",
+    "examples": [
+      {
+        "input": "00101 11",
+        "output": "1000"
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "anagram-batches",
+    "title": "Anagram Batches",
+    "difficulty": "Medium",
+    "tags": [
+      "Hashing",
+      "Strings"
+    ],
+    "summary": "A dispatch team groups parcel labels whenever a rearrangement of characters can turn one label into the other.",
+    "statement": "A dispatch team groups parcel labels whenever a rearrangement of characters can turn one label into the other. Report the number of groups and the size of the largest.",
+    "inputFormat": "N followed by N lowercase label strings.",
+    "outputFormat": "Two integers: number of groups and largest group size.",
+    "constraints": "1 <= N <= 100000. Total characters <= 800000.",
+    "hints": [
+      "All labels in a group have the same letter multiset.",
+      "Use a sorted label or a frequency vector as the group key. Count each key and take the maximum."
+    ],
+    "editorial": "Use a sorted label or a frequency vector as the group key. Count each key and take the maximum.",
+    "examples": [
+      {
+        "input": "6 ear era are tap apt oak",
+        "output": "3 3"
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "slug": "carousel-shift",
+    "title": "Carousel Shift",
+    "difficulty": "Medium",
+    "tags": [
+      "Arrays"
+    ],
+    "summary": "Move the labels on a circular carousel K slots clockwise.",
+    "statement": "Move the labels on a circular carousel K slots clockwise. Determine the label under each slot after the shift.",
+    "inputFormat": "N K followed by N integer labels clockwise from slot zero.",
+    "outputFormat": "The resulting array from slot zero, as space-separated integers.",
+    "constraints": "1 <= N <= 200000; 0 <= K <= 10^18.",
+    "hints": [
+      "A full turn changes nothing.",
+      "Reduce K modulo N. The last K entries move in front of the other entries."
+    ],
+    "editorial": "Reduce K modulo N. The last K entries move in front of the other entries.",
+    "examples": [
+      {
+        "input": "6 8 4 1 7 2 9 3",
+        "output": "9 3 4 1 7 2"
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "slug": "spare-generator",
+    "title": "Spare Generator",
+    "difficulty": "Medium",
+    "tags": [
+      "Arrays",
+      "Prefix Sums"
+    ],
+    "summary": "For every generator in a series, compute the product of all the other generators' outputs modulo 1000000007.",
+    "statement": "For every generator in a series, compute the product of all the other generators' outputs modulo 1000000007.",
+    "inputFormat": "N followed by N nonnegative integers.",
+    "outputFormat": "N space-separated residues, one per excluded index.",
+    "constraints": "2 <= N <= 200000; output values <= 10^9.",
+    "hints": [
+      "The product before and after an index can be combined.",
+      "Sweep once for prefix products and backward for suffix products. This also handles zeros."
+    ],
+    "editorial": "Sweep once for prefix products and backward for suffix products. This also handles zeros.",
+    "examples": [
+      {
+        "input": "5 2 3 0 4 5",
+        "output": "0 0 120 0 0"
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "slug": "balanced-triples",
+    "title": "Balanced Triples",
+    "difficulty": "Medium",
+    "tags": [
+      "Two Pointers",
+      "Sorting"
+    ],
+    "summary": "Find how many distinct value triples from different positions in a list add to zero.",
+    "statement": "Find how many distinct value triples from different positions in a list add to zero. Triples with the same multiset of values count once.",
+    "inputFormat": "N followed by N signed integers.",
+    "outputFormat": "The number of distinct triples.",
+    "constraints": "3 <= N <= 3000. Values are between -10^6 and 10^6.",
+    "hints": [
+      "After sorting, fix the first value and search inward from both ends.",
+      "Use two pointers for each distinct first value. Skip runs of duplicate values after a match."
+    ],
+    "editorial": "Use two pointers for each distinct first value. Skip runs of duplicate values after a match.",
+    "examples": [
+      {
+        "input": "7 -4 -2 -1 0 1 2 4",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "slug": "blackout-grid",
+    "title": "Blackout Grid",
+    "difficulty": "Medium",
+    "tags": [
+      "Arrays",
+      "Matrix"
+    ],
+    "summary": "A zero in a power grid disables its entire row and column.",
+    "statement": "A zero in a power grid disables its entire row and column. Apply all outages simultaneously using the original values.",
+    "inputFormat": "R C then R*C integers in row-major order.",
+    "outputFormat": "The updated grid as one row-major sequence of space-separated integers.",
+    "constraints": "1 <= R,C <= 500 and 1 <= R*C <= 200000.",
+    "hints": [
+      "Record affected rows and columns before changing any cells.",
+      "Collect row and column indices for every original zero, then build the output in one pass."
+    ],
+    "editorial": "Collect row and column indices for every original zero, then build the output in one pass.",
+    "examples": [
+      {
+        "input": "2 3 9 0 1 2 3 4",
+        "output": "0 0 0 2 0 4"
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "slug": "clear-frequency",
+    "title": "Clear Frequency",
+    "difficulty": "Medium",
+    "tags": [
+      "Sliding Window",
+      "Hashing"
+    ],
+    "summary": "A radio sequence is clear while no channel repeats inside the selected interval.",
+    "statement": "A radio sequence is clear while no channel repeats inside the selected interval. Find the length of its longest clear contiguous interval.",
+    "inputFormat": "N followed by N signed channel numbers.",
+    "outputFormat": "The maximum clear interval length.",
+    "constraints": "1 <= N <= 200000. Channels fit signed 32 bits.",
+    "hints": [
+      "Move the left edge past the previous occurrence of a repeated channel.",
+      "Store each channel's last position. The left edge only moves forward, so both time and memory are linear."
+    ],
+    "editorial": "Store each channel's last position. The left edge only moves forward, so both time and memory are linear.",
+    "examples": [
+      {
+        "input": "8 3 5 3 7 9 5 2 1",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "slug": "reservoir-span",
+    "title": "Reservoir Span",
+    "difficulty": "Medium",
+    "tags": [
+      "Two Pointers",
+      "Greedy"
+    ],
+    "summary": "Choose two vertical reservoir walls at equally spaced positions.",
+    "statement": "Choose two vertical reservoir walls at equally spaced positions. Their stored cross-sectional area is their separation multiplied by the smaller wall height. Maximize that area.",
+    "inputFormat": "N followed by N integer wall heights.",
+    "outputFormat": "The largest area.",
+    "constraints": "2 <= N <= 200000; 0 <= height <= 10^9.",
+    "hints": [
+      "A narrower pair using the same shorter wall cannot improve its area.",
+      "Start at both extremes and replace the shorter wall after evaluating each pair."
+    ],
+    "editorial": "Start at both extremes and replace the shorter wall after evaluating each pair.",
+    "examples": [
+      {
+        "input": "6 4 1 5 3 2 7",
+        "output": "20"
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "slug": "postfix-signal",
+    "title": "Postfix Signal",
+    "difficulty": "Medium",
+    "tags": [
+      "Stacks",
+      "Mathematics"
+    ],
+    "summary": "Evaluate a postfix signal containing integers and the binary operators +, -, *, and /.",
+    "statement": "Evaluate a postfix signal containing integers and the binary operators +, -, *, and /. Division rounds toward zero. Expressions are valid and have no division by zero.",
+    "inputFormat": "N followed by the N tokens in order.",
+    "outputFormat": "The final integer.",
+    "constraints": "1 <= N <= 100000. All intermediate values fit signed 64 bits.",
+    "hints": [
+      "An operator consumes the top two values on the stack, in reverse operand order.",
+      "Push operands. Pop the right operand first, then the left. Divide magnitudes with integer arithmetic before restoring the sign."
+    ],
+    "editorial": "Push operands. Pop the right operand first, then the left. Divide magnitudes with integer arithmetic before restoring the sign.",
+    "examples": [
+      {
+        "input": "7 20 3 / 2 5 * +",
+        "output": "16"
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "slug": "runway-hops",
+    "title": "Runway Hops",
+    "difficulty": "Medium",
+    "tags": [
+      "Greedy",
+      "Arrays"
+    ],
+    "summary": "Each runway tile states the maximum distance you may jump forward from that tile.",
+    "statement": "Each runway tile states the maximum distance you may jump forward from that tile. Starting at the first tile, determine whether the last tile is reachable.",
+    "inputFormat": "N followed by N nonnegative jumps.",
+    "outputFormat": "YES or NO.",
+    "constraints": "1 <= N <= 200000. Jump distances <= 200000.",
+    "hints": [
+      "At each reachable position, extend the farthest reachable index.",
+      "Scan up to the current reach. Stop if an index lies beyond it. The final tile is reachable when the reach gets to N−1."
+    ],
+    "editorial": "Scan up to the current reach. Stop if an index lies beyond it. The final tile is reachable when the reach gets to N−1.",
+    "examples": [
+      {
+        "input": "6 3 0 2 0 2 0",
+        "output": "YES"
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "slug": "rotated-transponder",
+    "title": "Rotated Transponder",
+    "difficulty": "Medium",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ],
+    "summary": "A sorted list of distinct transponder numbers was cyclically shifted by an unknown amount.",
+    "statement": "A sorted list of distinct transponder numbers was cyclically shifted by an unknown amount. Return the zero-based position of a requested number, or −1 if absent.",
+    "inputFormat": "N T followed by the N numbers in shifted order.",
+    "outputFormat": "The target position or -1.",
+    "constraints": "1 <= N <= 200000. Numbers and target fit signed 32 bits.",
+    "hints": [
+      "At least one half around any midpoint is still sorted.",
+      "Compare the target with the bounds of the sorted half to choose the part to search next."
+    ],
+    "editorial": "Compare the target with the bounds of the sorted half to choose the part to search next.",
+    "examples": [
+      {
+        "input": "7 2 30 45 61 -4 2 5 7",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "slug": "closure-windows",
+    "title": "Closure Windows",
+    "difficulty": "Medium",
+    "tags": [
+      "Sorting",
+      "Intervals"
+    ],
+    "summary": "An observatory records closures as half-open time windows.",
+    "statement": "An observatory records closures as half-open time windows. The archive should store their union as the fewest windows possible; consecutive windows sharing an endpoint combine.",
+    "inputFormat": "N followed by N pairs L R representing [L,R).",
+    "outputFormat": "The merged L R pairs in increasing start order, separated by spaces.",
+    "constraints": "1 <= N <= 200000; 0 <= L < R <= 10^9.",
+    "hints": [
+      "Sort by start time to discover overlapping windows in order.",
+      "Compare each start with the last merged end. Extend that end when windows meet or overlap."
+    ],
+    "editorial": "Compare each start with the last merged end. Extend that end when windows meet or overlap.",
+    "examples": [
+      {
+        "input": "4 3 8 1 4 11 16 8 10",
+        "output": "1 10 11 16"
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "slug": "workshop-rooms",
+    "title": "Workshop Rooms",
+    "difficulty": "Medium",
+    "tags": [
+      "Intervals",
+      "Greedy"
+    ],
+    "summary": "Each event occupies one workshop room over a half-open interval.",
+    "statement": "Each event occupies one workshop room over a half-open interval. A room is free for the next event exactly at the previous event's end. Find the minimum number of rooms required.",
+    "inputFormat": "N followed by N pairs start end.",
+    "outputFormat": "The minimum number of rooms.",
+    "constraints": "1 <= N <= 200000; 0 <= start < end <= 10^9.",
+    "hints": [
+      "The busiest instant determines how many rooms are needed.",
+      "Sort boundary events, processing an end before a start at equal times. Track the largest active count."
+    ],
+    "editorial": "Sort boundary events, processing an end before a start at equal times. Track the largest active count.",
+    "examples": [
+      {
+        "input": "4 4 9 8 12 4 7 7 10",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "slug": "courier-leaps",
+    "title": "Courier Leaps",
+    "difficulty": "Medium",
+    "tags": [
+      "Greedy",
+      "Arrays"
+    ],
+    "summary": "A courier moves along numbered tiles.",
+    "statement": "A courier moves along numbered tiles. Each tile gives the maximum distance of the next forward leap. Find the fewest leaps from the first tile to the last, or −1 when unreachable.",
+    "inputFormat": "N followed by N nonnegative leap limits.",
+    "outputFormat": "The minimum leaps or -1.",
+    "constraints": "1 <= N <= 200000; each limit <= N.",
+    "hints": [
+      "Each leap count covers a continuous range of indices.",
+      "Sweep each reachable range, computing the farthest boundary for the next range. A range that cannot expand means the target cannot be reached."
+    ],
+    "editorial": "Sweep each reachable range, computing the farthest boundary for the next range. A range that cannot expand means the target cannot be reached.",
+    "examples": [
+      {
+        "input": "6 2 3 1 0 1 0",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "slug": "reef-charts",
+    "title": "Reef Charts",
+    "difficulty": "Medium",
+    "tags": [
+      "Graphs",
+      "Grid"
+    ],
+    "summary": "Each chart cell is solid reef or open sea.",
+    "statement": "Each chart cell is solid reef or open sea. Count the separate reefs, joining solid cells only when they share an edge.",
+    "inputFormat": "R C followed by R strings of C digits, where 1 is reef and 0 is sea.",
+    "outputFormat": "The number of reefs.",
+    "constraints": "1 <= R,C <= 400; R*C <= 100000.",
+    "hints": [
+      "Visit each solid component exactly once.",
+      "Start a flood fill at every solid cell still unvisited and mark its four-way neighbors."
+    ],
+    "editorial": "Start a flood fill at every solid cell still unvisited and mark its four-way neighbors.",
+    "examples": [
+      {
+        "input": "3 4 1100 0101 0011",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "slug": "warehouse-passage",
+    "title": "Warehouse Passage",
+    "difficulty": "Medium",
+    "tags": [
+      "Graphs",
+      "BFS"
+    ],
+    "summary": "A warehouse robot starts at the upper-left of a map and needs to reach the lower-right.",
+    "statement": "A warehouse robot starts at the upper-left of a map and needs to reach the lower-right. Walls block movement; the robot can step in the eight neighboring directions. Count the minimum steps, or −1 if no route exists.",
+    "inputFormat": "R C followed by R rows of C digits, with 1 for a wall and 0 for a clear cell.",
+    "outputFormat": "Minimum moves or -1. The start is zero moves from itself.",
+    "constraints": "1 <= R,C <= 350. Diagonal moves may cross between wall corners.",
+    "hints": [
+      "Shortest paths with equal edge cost can be explored in layers.",
+      "Breadth-first search visits each clear cell at its minimum travel distance."
+    ],
+    "editorial": "Breadth-first search visits each clear cell at its minimum travel distance.",
+    "examples": [
+      {
+        "input": "3 3 010 101 010",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "slug": "canopy-silhouette",
+    "title": "Canopy Silhouette",
+    "difficulty": "Medium",
+    "tags": [
+      "Trees",
+      "BFS"
+    ],
+    "summary": "A botanical tree has numbered nodes and ordered left and right children.",
+    "statement": "A botanical tree has numbered nodes and ordered left and right children. At each depth, report the label of the last node visible when scanning from left to right.",
+    "inputFormat": "N followed by N left right child pairs for nodes 1 through N. A zero child means absent. Root is 1.",
+    "outputFormat": "One node label per depth, separated by spaces.",
+    "constraints": "1 <= N <= 200000. The input is a valid binary tree.",
+    "hints": [
+      "Track the last visited node in each breadth-first layer.",
+      "Visit each depth in left-to-right order, then record the final node before advancing to the next depth."
+    ],
+    "editorial": "Visit each depth in left-to-right order, then record the final node before advancing to the next depth.",
+    "examples": [
+      {
+        "input": "5 2 3 4 0 0 5 0 0 0 0",
+        "output": "1 3 5"
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "slug": "canopy-trail",
+    "title": "Canopy Trail",
+    "difficulty": "Hard",
+    "tags": [
+      "Trees",
+      "Dynamic Programming"
+    ],
+    "summary": "Each node in a complete binary tree has a signed score.",
+    "statement": "Each node in a complete binary tree has a signed score. Find the largest total of any nonempty simple path along tree edges. A path may start and end at any nodes.",
+    "inputFormat": "N followed by N signed scores in level order. Node i has children at 2*i and 2*i+1 when present.",
+    "outputFormat": "Maximum path score.",
+    "constraints": "1 <= N <= 200000. Scores fit signed 32 bits.",
+    "hints": [
+      "At a path's highest node, it can enter through one child and leave through the other.",
+      "Process nodes bottom-up. Save the best one-arm path, and update the answer using both positive arms through each node."
+    ],
+    "editorial": "Process nodes bottom-up. Save the best one-arm path, and update the answer using both positive arms through each node.",
+    "examples": [
+      {
+        "input": "7 -9 5 10 8 2 3 4",
+        "output": "18"
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "slug": "fewest-vouchers",
+    "title": "Fewest Vouchers",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming"
+    ],
+    "summary": "A supplier offers unlimited vouchers of several positive face values.",
+    "statement": "A supplier offers unlimited vouchers of several positive face values. Reach a target total with as few vouchers as possible.",
+    "inputFormat": "N T followed by N voucher values.",
+    "outputFormat": "The minimum voucher count, or -1 if the target cannot be made.",
+    "constraints": "1 <= N <= 100; 0 <= T <= 10000. Values are positive.",
+    "hints": [
+      "Solve smaller totals before larger totals.",
+      "Initialize total zero to zero vouchers. For every total, try a final voucher and take the minimum of preceding totals plus one."
+    ],
+    "editorial": "Initialize total zero to zero vouchers. For every total, try a final voucher and take the minimum of preceding totals plus one.",
+    "examples": [
+      {
+        "input": "3 13 2 5 7",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "slug": "voucher-arrangements",
+    "title": "Voucher Arrangements",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming"
+    ],
+    "summary": "A store offers unlimited positive voucher denominations.",
+    "statement": "A store offers unlimited positive voucher denominations. Count the distinct multisets of vouchers whose face values sum to the target.",
+    "inputFormat": "N T followed by N distinct positive values.",
+    "outputFormat": "The count modulo 1000000007.",
+    "constraints": "1 <= N <= 100; 0 <= T <= 100000; values are distinct.",
+    "hints": [
+      "Process denominations outside the total loop so different orders count once.",
+      "Start with one way to make zero. For each denomination, update totals in increasing order."
+    ],
+    "editorial": "Start with one way to make zero. For each denomination, update totals in increasing order.",
+    "examples": [
+      {
+        "input": "3 10 2 4 5",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "slug": "transcript-repair",
+    "title": "Transcript Repair",
+    "difficulty": "Hard",
+    "tags": [
+      "Strings",
+      "Dynamic Programming"
+    ],
+    "summary": "An archive has an existing word and a target word.",
+    "statement": "An archive has an existing word and a target word. Inserting, removing, or replacing one character costs one step. Find the fewest steps needed to transform the existing word into the target.",
+    "inputFormat": "Two nonempty lowercase words.",
+    "outputFormat": "The minimum editing cost.",
+    "constraints": "1 <= length of each word <= 1200.",
+    "hints": [
+      "Make the last decision for a pair of prefixes.",
+      "Keep one DP row. A cell is the minimum cost of inserting, deleting, or replacing the last character, with a zero-cost match."
+    ],
+    "editorial": "Keep one DP row. A cell is the minimum cost of inserting, deleting, or replacing the last character, with a zero-cost match.",
+    "examples": [
+      {
+        "input": "cable table",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "slug": "spectrum-wildcard",
+    "title": "Spectrum Wildcard",
+    "difficulty": "Hard",
+    "tags": [
+      "Strings",
+      "Greedy"
+    ],
+    "summary": "A monitor filters lowercase events with a pattern.",
+    "statement": "A monitor filters lowercase events with a pattern. A question mark matches one letter, and an asterisk matches zero or more letters. Decide whether the pattern matches the entire event name.",
+    "inputFormat": "A nonempty lowercase word followed by a pattern over lowercase letters, ? and *.",
+    "outputFormat": "YES or NO.",
+    "constraints": "The word and pattern each contain at most 2000 characters.",
+    "hints": [
+      "An asterisk can initially match nothing and expand only if a later comparison fails.",
+      "Track the latest asterisk and the input position where its match begins. On a mismatch extend that asterisk's match by one letter."
+    ],
+    "editorial": "Track the latest asterisk and the input position where its match begins. On a mismatch extend that asterisk's match by one letter.",
+    "examples": [
+      {
+        "input": "alpine a*p?ne",
+        "output": "YES"
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "slug": "mirror-slices",
+    "title": "Mirror Slices",
+    "difficulty": "Medium",
+    "tags": [
+      "Strings",
+      "Two Pointers"
+    ],
+    "summary": "Count the contiguous fragments of a label that read the same backward and forward.",
+    "statement": "Count the contiguous fragments of a label that read the same backward and forward. Equal fragments at different positions count separately.",
+    "inputFormat": "One nonempty lowercase word.",
+    "outputFormat": "The number of palindromic fragments.",
+    "constraints": "1 <= length <= 3000.",
+    "hints": [
+      "Every matching fragment has either a character or a gap as its center.",
+      "Expand around each of the possible odd and even centers, counting successful expansions."
+    ],
+    "editorial": "Expand around each of the possible odd and even centers, counting successful expansions.",
+    "examples": [
+      {
+        "input": "abaxy",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "slug": "ascending-routes",
+    "title": "Ascending Routes",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming",
+      "Arrays"
+    ],
+    "summary": "Count how many index subsequences of maximum possible length have strictly increasing heights.",
+    "statement": "Count how many index subsequences of maximum possible length have strictly increasing heights. Each distinct index choice counts separately.",
+    "inputFormat": "N followed by N signed heights.",
+    "outputFormat": "Maximum length and the number of ways modulo 1000000007, separated by one space.",
+    "constraints": "1 <= N <= 2000. Heights fit signed 32 bits.",
+    "hints": [
+      "Store a best length and a count for each possible final index.",
+      "Extend every earlier smaller height. Replace counts on a better length and add on ties."
+    ],
+    "editorial": "Extend every earlier smaller height. Replace counts on a better length and add on ties.",
+    "examples": [
+      {
+        "input": "6 2 4 3 6 5 8",
+        "output": "4 4"
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "slug": "coastline-bridge",
+    "title": "Coastline Bridge",
+    "difficulty": "Hard",
+    "tags": [
+      "Graphs",
+      "Grid"
+    ],
+    "summary": "A map marks land and sea.",
+    "statement": "A map marks land and sea. You may convert at most one sea cell into land. Find the largest edge-connected land mass possible.",
+    "inputFormat": "R C followed by R rows of C digits, where 1 means land.",
+    "outputFormat": "The largest land area in cells.",
+    "constraints": "1 <= R,C <= 300. Diagonal neighbors are separate.",
+    "hints": [
+      "Label each existing island and record its size once.",
+      "For each sea cell, combine the sizes of its distinct neighboring islands plus the flipped cell."
+    ],
+    "editorial": "For each sea cell, combine the sizes of its distinct neighboring islands plus the flipped cell.",
+    "examples": [
+      {
+        "input": "2 3 101 010",
+        "output": "4"
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "slug": "monsoon-gauge",
+    "title": "Monsoon Gauge",
+    "difficulty": "Hard",
+    "tags": [
+      "Two Pointers",
+      "Arrays"
+    ],
+    "summary": "A row of unit-width ridges retains rain between taller ridges.",
+    "statement": "A row of unit-width ridges retains rain between taller ridges. Find the volume collected after water has drained off both ends.",
+    "inputFormat": "N followed by N nonnegative ridge heights.",
+    "outputFormat": "The total trapped water volume.",
+    "constraints": "1 <= N <= 200000. Heights are at most 10^9.",
+    "hints": [
+      "A position's waterline is limited by the smaller of its two side maxima.",
+      "Maintain maxima from both ends and consume the side with the smaller established maximum."
+    ],
+    "editorial": "Maintain maxima from both ends and consume the side with the smaller established maximum.",
+    "examples": [
+      {
+        "input": "7 5 1 3 0 2 4 2",
+        "output": "10"
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "slug": "merged-midpoint",
+    "title": "Merged Midpoint",
+    "difficulty": "Hard",
+    "tags": [
+      "Binary Search",
+      "Arrays"
+    ],
+    "summary": "Two stations maintain sorted readings.",
+    "statement": "Two stations maintain sorted readings. Find the median of their combined readings, averaging the two middle readings when the count is even.",
+    "inputFormat": "N M followed by N then M sorted signed integers.",
+    "outputFormat": "The median with exactly one digit after the decimal point.",
+    "constraints": "0 <= N,M <= 200000; N+M >= 1; each magnitude <= 10^9.",
+    "hints": [
+      "Search for the partition that puts half the combined readings on its left.",
+      "Binary search the cut in the shorter array. Both left-side maxima must be <= the opposite right-side minima."
+    ],
+    "editorial": "Binary search the cut in the shorter array. Both left-side maxima must be <= the opposite right-side minima.",
+    "examples": [
+      {
+        "input": "3 4 -7 1 5 -4 2 2 14",
+        "output": "2.0"
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "slug": "greenhouse-block",
+    "title": "Greenhouse Block",
+    "difficulty": "Hard",
+    "tags": [
+      "Stacks",
+      "Matrix"
+    ],
+    "summary": "A greenhouse map marks functioning beds as one.",
+    "statement": "A greenhouse map marks functioning beds as one. Find the largest axis-aligned rectangular block containing only functioning beds.",
+    "inputFormat": "R C followed by R rows of C binary digits.",
+    "outputFormat": "Maximum rectangle area.",
+    "constraints": "1 <= R,C <= 400. All beds have unit area.",
+    "hints": [
+      "Each row can be the base of a histogram of consecutive ones ending there.",
+      "Update column heights at every row and compute the largest histogram rectangle with a monotonic stack."
+    ],
+    "editorial": "Update column heights at every row and compute the largest histogram rectangle with a monotonic stack.",
+    "examples": [
+      {
+        "input": "3 4 1110 1111 0111",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "slug": "clearance-cost",
+    "title": "Clearance Cost",
+    "difficulty": "Hard",
+    "tags": [
+      "Graphs",
+      "Deque"
+    ],
+    "summary": "A drone crosses a rectangular map using edge-adjacent moves.",
+    "statement": "A drone crosses a rectangular map using edge-adjacent moves. Entering a rubble cell costs one, and entering plain ground costs zero. Minimize the cost from the upper-left corner to the lower-right.",
+    "inputFormat": "R C followed by R binary rows. One denotes rubble; both endpoints are plain.",
+    "outputFormat": "The minimum total rubble cells entered.",
+    "constraints": "1 <= R,C <= 350.",
+    "hints": [
+      "There are only two edge costs.",
+      "Use 0–1 BFS: enqueue zero-cost relaxations at the front and one-cost relaxations at the back."
+    ],
+    "editorial": "Use 0–1 BFS: enqueue zero-cost relaxations at the front and one-cost relaxations at the back.",
+    "examples": [
+      {
+        "input": "3 4 0110 0101 1100",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "slug": "archive-segmentation",
+    "title": "Archive Segmentation",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming",
+      "Strings"
+    ],
+    "summary": "An unlabeled archive key is a lowercase word.",
+    "statement": "An unlabeled archive key is a lowercase word. Determine whether concatenating words from a reusable glossary can produce the entire key.",
+    "inputFormat": "A key, an integer N, and N glossary words.",
+    "outputFormat": "YES or NO.",
+    "constraints": "Key length <= 2500; N <= 5000; glossary words have length <= 40.",
+    "hints": [
+      "A glossary word can extend any reachable prefix of the key.",
+      "Set the empty prefix reachable, then use permitted word lengths and set membership to find valid extensions."
+    ],
+    "editorial": "Set the empty prefix reachable, then use permitted word lengths and set membership to find valid extensions.",
+    "examples": [
+      {
+        "input": "hightidehigh 3 high tide stone",
+        "output": "YES"
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "slug": "transmission-cooldown",
+    "title": "Transmission Cooldown",
+    "difficulty": "Medium",
+    "tags": [
+      "Greedy",
+      "Counting"
+    ],
+    "summary": "A transmitter emits one symbol per tick and may reorder all requested symbols.",
+    "statement": "A transmitter emits one symbol per tick and may reorder all requested symbols. Equal symbols require at least K intervening ticks. Return the minimum duration including idle ticks.",
+    "inputFormat": "N K followed by a string of N uppercase symbols.",
+    "outputFormat": "Minimum number of ticks.",
+    "constraints": "1 <= N <= 200000; 0 <= K <= 200000.",
+    "hints": [
+      "The most frequent symbols force the smallest possible number of groups.",
+      "If the top frequency is f and t symbols have that frequency, the answer is max(N,(f−1)(K+1)+t)."
+    ],
+    "editorial": "If the top frequency is f and t symbols have that frequency, the answer is max(N,(f−1)(K+1)+t).",
+    "examples": [
+      {
+        "input": "7 2 AAABBBC",
+        "output": "8"
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "slug": "endcap-budget",
+    "title": "Endcap Budget",
+    "difficulty": "Medium",
+    "tags": [
+      "Sliding Window",
+      "Arrays"
+    ],
+    "summary": "Remove parts from either end of a positive-valued row until their removed total is T.",
+    "statement": "Remove parts from either end of a positive-valued row until their removed total is T. Find the least number of removals, or −1 if impossible.",
+    "inputFormat": "N T followed by N strictly positive integers.",
+    "outputFormat": "Minimum removals or -1.",
+    "constraints": "1 <= N <= 200000; 0 <= T <= 10^14. Values <= 10^9.",
+    "hints": [
+      "The parts that remain form a single contiguous interval.",
+      "Keep the longest interval whose sum is total−T. Use a sliding window because the values are positive."
+    ],
+    "editorial": "Keep the longest interval whose sum is total−T. Use a sliding window because the values are positive.",
+    "examples": [
+      {
+        "input": "5 7 2 5 1 1 4",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "slug": "reverse-couplers",
+    "title": "Reverse Couplers",
+    "difficulty": "Hard",
+    "tags": [
+      "Linked Lists",
+      "Arrays"
+    ],
+    "summary": "A chain of crates is defined by a table of unique crate identifiers and their successors.",
+    "statement": "A chain of crates is defined by a table of unique crate identifiers and their successors. Walk the chain from identifier 1. Reverse the order in each complete group of K crates and leave the final undersized group as it is.",
+    "inputFormat": "N K followed by N successor identifiers for crates 1 through N. Zero marks the end.",
+    "outputFormat": "The reordered crate identifiers separated by spaces.",
+    "constraints": "1 <= K <= N <= 200000. The chain starts at 1 and visits every crate once.",
+    "hints": [
+      "Gather one group at a time and reverse only full groups.",
+      "Follow the successor table in order, appending each reversed complete group. Append the remainder in natural order."
+    ],
+    "editorial": "Follow the successor table in order, appending each reversed complete group. Append the remainder in natural order.",
+    "examples": [
+      {
+        "input": "7 3 3 5 2 7 4 0 6",
+        "output": "2 3 1 7 4 5 6"
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "slug": "sorted-depot",
+    "title": "Sorted Depot",
+    "difficulty": "Medium",
+    "tags": [
+      "Heaps",
+      "Matrix"
+    ],
+    "summary": "Each aisle in a depot lists item weights in nondecreasing order.",
+    "statement": "Each aisle in a depot lists item weights in nondecreasing order. Find the K-th lightest weight across all aisles, including equal weights separately.",
+    "inputFormat": "R C K followed by R*C weights in row-major order.",
+    "outputFormat": "The K-th weight, using 1-based rank.",
+    "constraints": "1 <= R,C <= 400; 1 <= K <= R*C. Weights fit signed 32 bits.",
+    "hints": [
+      "Take candidates from the heads of sorted aisles.",
+      "Start a heap with the first item of each aisle. Remove the smallest item and insert the next one from that aisle, K times."
+    ],
+    "editorial": "Start a heap with the first item of each aisle. Remove the smallest item and insert the next one from that aisle, K times.",
+    "examples": [
+      {
+        "input": "3 3 5 1 5 9 2 4 6 2 7 8",
+        "output": "5"
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "slug": "flood-threshold",
+    "title": "Flood Threshold",
+    "difficulty": "Hard",
+    "tags": [
+      "Graphs",
+      "Heaps"
+    ],
+    "summary": "A survey rover may travel only over tiles with elevations at most the current threshold.",
+    "statement": "A survey rover may travel only over tiles with elevations at most the current threshold. It moves edge-to-edge and can enter its starting tile only once that tile qualifies. Find the smallest threshold that permits travel from the upper-left to the lower-right.",
+    "inputFormat": "R C followed by R*C nonnegative elevations in row-major order.",
+    "outputFormat": "Minimum threshold.",
+    "constraints": "1 <= R,C <= 300; elevation <= 10^9.",
+    "hints": [
+      "A path's cost is its maximum tile elevation.",
+      "Run Dijkstra with max(current score, neighbor elevation) as the transition score."
+    ],
+    "editorial": "Run Dijkstra with max(current score, neighbor elevation) as the transition score.",
+    "examples": [
+      {
+        "input": "3 3 0 12 9 2 4 8 5 6 7",
+        "output": "7"
+      }
+    ]
+  }
+]

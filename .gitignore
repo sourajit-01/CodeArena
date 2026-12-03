@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.vercel/
+*.local
+node_modules/
+.next/
+apps/web/public/monaco/
+*.tsbuildinfo
+target/
+__pycache__/
+.pytest_cache/
+playwright-report/
+test-results/
+.idea/
+*.log
+.DS_Store
