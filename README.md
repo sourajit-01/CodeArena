@@ -111,9 +111,10 @@ The Vercel site serves the Next.js app from `apps/web` and forwards `/api/v1` re
 | Setting | Purpose |
 | --- | --- |
 | `ARENA_API_ORIGIN` | Reachable HTTPS API origin for the frontend |
+| `PORT`, `ARENA_FORWARD_HEADERS` | Set the API container port to `8080` and use the `native` forwarded-header strategy on Vercel |
 | `ARENA_ORIGIN`, `ARENA_SECURE_COOKIES`, `ARENA_JWT_SECRET` | Public site origin, HTTPS cookies, and API session signing |
 | `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | PostgreSQL connection settings for the API. It prefers `PGHOST_UNPOOLED` when available. |
-| `ARENA_JUDGE_ENABLED`, `ARENA_JUDGE_URL`, `ARENA_JUDGE_KEY` | API judging flag, authenticated runner endpoint URL, and shared server-side key |
+| `ARENA_JUDGE_ENABLED`, `ARENA_JUDGE_URL`, `ARENA_JUDGE_KEY` | Enable judging and provide the full HTTPS URL for the web project's `/api/internal/judge` route and its shared server-side key |
 | `ARENA_JUDGE_SNAPSHOT` | Toolchain snapshot in the frontend project with C, C++, Java, and Python installed |
 
 The web project also needs the shared `ARENA_JUDGE_KEY` as a server-side secret. The hosted runner uses the Vercel project's OIDC identity. Keep database and signing credentials on the API project.
