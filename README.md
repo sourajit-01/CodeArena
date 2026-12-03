@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/codearena-mark.svg" alt="" width="56" height="56">
+</p>
+
 <h1 align="center">CodeArena</h1>
 
 <p align="center"><strong>Competitive programming practice platform and online judge</strong></p>
